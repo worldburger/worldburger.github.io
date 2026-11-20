@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Authorization code</title>
+<style>body{font:16px system-ui,sans-serif;margin:2rem 1rem;max-width:40rem}code{display:block;word-break:break-all;padding:.75rem;background:#eee;border-radius:6px}button{margin-top:.75rem;padding:.5rem 1rem}</style></head>
+<body><h1>Authorization code</h1><p id="msg">Reading…</p><code id="code"></code><button id="copy" hidden>Copy</button>
+<script>
+const p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error");
+const m=document.getElementById("msg"),el=document.getElementById("code"),b=document.getElementById("copy");
+if(c){m.textContent="Paste this one-time code back to Claude. It expires in a few minutes.";el.textContent=c;b.hidden=false;
+b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent="Copied");}
+else{m.textContent=e?("Error: "+e+" "+(p.get("error_description")||"")):"No code in this URL.";}
+history.replaceState(null,"",location.pathname);
+</script></body></html>
